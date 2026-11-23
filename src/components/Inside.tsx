@@ -45,13 +45,13 @@ export function Inside({ onBuild }: { onBuild: () => void }) {
             <p className="eyebrow">The centrepiece</p>
             <h3>{hero.name}</h3>
             <p>
-              A 55ml eau de parfum, the star of the box. Tell us who it’s for and the vibe
-              you love, and we’ll match the scent before we pack it.
+              A 55ml eau de parfum, the star of the box. Want a particular scent? Just
+              mention it when you send your order on WhatsApp.
             </p>
             <ul className="chips">
               <li>Eau de parfum</li>
               <li>55ml / 1.85 fl oz</li>
-              <li>Matched to you</li>
+              <li>Long-lasting</li>
             </ul>
           </div>
         </article>
@@ -72,7 +72,7 @@ export function Inside({ onBuild }: { onBuild: () => void }) {
               <span className="item-cta-lbl">All 8 for</span>
               <span className="item-cta-num">{money(OFFER.unitPrice)}</span>
               <span className="item-cta-go">
-                Build my box <ArrowRight size={16} />
+                Order my box <ArrowRight size={16} />
               </span>
             </button>
           </li>

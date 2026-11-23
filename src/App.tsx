@@ -22,7 +22,6 @@ import { ArrowRight, WhatsAppIcon } from './components/Icons';
 
 export default function App() {
   const [order, setOrderState] = useState<Order>(EMPTY_ORDER);
-  const [step, setStep] = useState(0);
   const orderRef = useOrderRef();
   const setOrder = useCallback((fn: (o: Order) => Order) => setOrderState(fn), []);
   useRevealOnScroll();
@@ -43,14 +42,14 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#build">
-        Skip to order builder
+        Skip to order form
       </a>
       <Announce />
       <Nav
         homeHref="#top"
         links={[
           { href: '#inside', label: 'What’s inside' },
-          { href: '#build', label: 'Scent picker' },
+          { href: '#build', label: 'Order' },
           { href: '/shop/', label: 'Shop perfumes' },
           { href: '#faq', label: 'FAQ' },
         ]}
@@ -75,7 +74,7 @@ export default function App() {
         <TrustStrip />
         <Inside onBuild={goBuild} />
         <div ref={buildRef}>
-          <Builder order={order} setOrder={setOrder} step={step} setStep={setStep} orderRef={orderRef} />
+          <Builder order={order} setOrder={setOrder} orderRef={orderRef} />
         </div>
         <HowItWorks />
         <Delivery />
@@ -110,7 +109,7 @@ export default function App() {
             </a>
           ) : (
             <button type="button" className="btn btn-gold" onClick={goBuild} tabIndex={showSticky ? 0 : -1}>
-              Build box <ArrowRight size={16} />
+              Order now <ArrowRight size={16} />
             </button>
           )}
         </div>

@@ -29,7 +29,7 @@ export function TrustStrip() {
 
 export function HowItWorks() {
   const steps = [
-    { t: 'Build your box', s: 'Tell us who the perfume is for, pick a vibe, choose how many boxes and where we’re delivering.' },
+    { t: 'Add your delivery details', s: 'Choose your area, add a landmark and a number the rider can call. That’s it.' },
     { t: 'Send on WhatsApp', s: 'Your order and total are typed out for you. Press send and we confirm your delivery time.' },
     { t: 'Pay when it arrives', s: 'Check your box at the door, then pay the rider. No deposits, no stress.' },
   ];
@@ -171,7 +171,7 @@ export function FinalCta({ onBuild }: { onBuild: () => void }) {
         </p>
         <Countdown tone="light" />
         <button type="button" className="btn btn-gold btn-lg" onClick={onBuild}>
-          Build my box <ArrowRight size={18} />
+          Order my box <ArrowRight size={18} />
         </button>
       </div>
     </section>

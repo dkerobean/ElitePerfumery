@@ -102,7 +102,7 @@ export function Hero({
           </div>
 
           <button type="button" className="btn btn-gold btn-lg" onClick={onBuild} ref={ctaRef}>
-            Build my box · 30 sec <ArrowRight size={18} />
+            Order now · 30 sec <ArrowRight size={18} />
           </button>
           <a className="btn-text light" href={quickLink} target="_blank" rel="noopener" onClick={onQuick}>
             <WhatsAppIcon size={16} /> Or just message us on WhatsApp

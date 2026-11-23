@@ -1,14 +1,10 @@
 import {
   BRAND,
   DEALS,
-  FOR_OPTIONS,
   OFFER,
-  VIBE_OPTIONS,
   ZONES,
   money,
   type DealId,
-  type ForId,
-  type VibeId,
   type ZoneId,
 } from '../config';
 
@@ -22,15 +18,12 @@ export interface Delivery {
 
 export const EMPTY_DELIVERY: Delivery = { zone: null, area: '', phone: '', name: '' };
 
+/** The Combo checkout asks for delivery details only; it's always one box (more can be agreed on chat). */
 export interface Order extends Delivery {
-  forWho: ForId | null;
-  vibe: VibeId | null;
   deal: DealId;
 }
 
 export const EMPTY_ORDER: Order = {
-  forWho: null,
-  vibe: null,
   deal: 'one',
   zone: null,
   area: '',
@@ -41,11 +34,9 @@ export const EMPTY_ORDER: Order = {
 export function summarize(o: Order) {
   const deal = DEALS.find((d) => d.id === o.deal) ?? DEALS[0];
   const zone = ZONES.find((z) => z.id === o.zone) ?? null;
-  const forWho = FOR_OPTIONS.find((f) => f.id === o.forWho) ?? null;
-  const vibe = VIBE_OPTIONS.find((v) => v.id === o.vibe) ?? null;
   const fee = zone?.fee ?? null;
   const total = deal.price + (fee ?? 0);
-  return { deal, zone, forWho, vibe, fee, total, feeKnown: fee !== null };
+  return { deal, zone, fee, total, feeKnown: fee !== null };
 }
 
 /* ---------- Phone ---------- */
@@ -102,16 +93,12 @@ export function deliveryLines(d: Delivery) {
   ];
 }
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
 /**
  * Builds the pre-filled WhatsApp message. Uses WhatsApp formatting
  * (*bold*) so it arrives as a clean, scannable order form.
  */
 export function orderMessage(o: Order, ref: string) {
   const s = summarize(o);
-  const forWho = s.forWho ? cap(s.forWho.label.replace(/^For /, '')) : 'Not sure, please advise';
-  const vibe = s.vibe?.label ?? 'Not sure, please advise';
   const boxes = s.deal.boxes;
 
   const lines = [
@@ -120,8 +107,6 @@ export function orderMessage(o: Order, ref: string) {
     ``,
     `*ORDER*`,
     `• Item: ${boxes} × Combo Box (8 items${boxes > 1 ? ' each' : ''})`,
-    `• Perfume for: ${forWho}`,
-    `• Scent vibe: ${vibe}`,
     ``,
     ...deliveryLines(o),
     ``,

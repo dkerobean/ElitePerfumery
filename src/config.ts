@@ -179,14 +179,14 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can I choose the perfume scent?',
-    a: 'Yes. Tell us who it’s for and the vibe you like (fresh, sweet or woody) and we’ll match a Gloria scent to you. If you have a specific one in mind, mention it in the chat.',
+    a: 'Yes. Your order goes to us on WhatsApp, so just tell us who it’s for or the scent you like in the chat and we’ll pack the right Gloria perfume.',
   },
   {
     q: 'Can I order more than one box?',
-    a: 'Of course. Pick 2 or 3 boxes in the builder. They make easy gifts for Christmas, birthdays or the office.',
+    a: 'Of course. Send your order, then tell us in the chat how many boxes you’d like. They make easy gifts for Christmas, birthdays or the office.',
   },
   {
     q: 'What happens after I tap “Claim on WhatsApp”?',
-    a: 'WhatsApp opens with your full order form already written: boxes, scent, delivery location, contact number and total. Just hit send and we’ll confirm your delivery time.',
+    a: 'WhatsApp opens with your full order already written: the box, your delivery location, contact number and total. Just hit send and we’ll confirm your delivery time.',
   },
 ];
