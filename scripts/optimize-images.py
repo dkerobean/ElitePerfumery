@@ -49,6 +49,45 @@ INSPIRED = {
     "bad-boy-55-ml-edp-erkek-parfum--8528-.jpg": ("inspired-badboy", 1.0),
     "8576_1200x1755 (2).jpg": ("inspired-nomade", 0.95),
 }
+# Raw photo in "/new perfumes"  ->  (output name, vertical focus 0=top 1=bottom, or "pad")
+# "pad" keeps the whole photo and fills the sides with its corner colour instead of cropping.
+NEW_SRC = ROOT / "new perfumes"
+NEW = {
+    "PHOTO-2026-11-21-10-19-10.jpg": ("rayhaan-divine", 0.5),
+    "PHOTO-2026-11-21-10-22-12.jpg": ("inspired-richi-rich", 0.6),
+    "PHOTO-2026-11-21-10-22-53.jpg": ("inspired-jpg", 0.6),
+    "PHOTO-2026-11-21-10-24-43.jpg": ("inspired-heroes-energy", 0.5),
+    "PHOTO-2026-11-21-10-57-48.jpg": ("maison-asrar-vanilla-voyage", 0.5),
+    "PHOTO-2026-11-21-10-59-13.jpg": ("lattafa-fakhar-black", "pad"),
+    "PHOTO-2026-11-21-10-59-53.jpg": ("lattafa-fakhar-gold", 0.5),
+    "PHOTO-2026-11-21-11-02-38.jpg": ("fragrance-world-oud-madness", 0.5),
+    "PHOTO-2026-11-21-11-04-38.jpg": ("paris-corner-marshmallow-blush", 0.5),
+    "PHOTO-2026-11-21-11-06-13.jpg": ("fragrance-world-pegasus", 0.5),
+    "PHOTO-2026-11-21-11-07-56.jpg": ("fragrance-world-proud-of-you-sandalo", 0.5),
+    "PHOTO-2026-11-21-11-09-19.jpg": ("assaf-tobacco-jam", 0.5),
+    "PHOTO-2026-11-21-11-10-20.jpg": ("khadlaj-sara", "pad"),
+    "PHOTO-2026-11-21-11-19-11.jpg": ("fragrance-world-intense-noir", "pad"),
+    "PHOTO-2026-11-21-11-21-00.jpg": ("efolia-after-12-intense", "pad"),
+    "PHOTO-2026-11-21-11-22-13.jpg": ("monark", "pad"),
+    "PHOTO-2026-11-21-11-23-26.jpg": ("rasasi-hawas-ice", 0.5),
+    "PHOTO-2026-11-21-11-24-45.jpg": ("fragrance-world-cocktail-intense", 0.5),
+    "PHOTO-2026-11-21-11-25-51.jpg": ("lattafa-asad-bourbon", 0.5),
+    "PHOTO-2026-11-21-11-27-42.jpg": ("al-haramain-amber-oud-aqua-dubai", 0.5),
+    "PHOTO-2026-11-21-11-29-13.jpg": ("al-haramain-amber-oud-gold", 0.5),
+    "PHOTO-2026-11-21-13-10-53.jpg": ("rave-now-black", 0.5),
+    "PHOTO-2026-11-21-13-12-26.jpg": ("fragrance-world-extremely-unique", "pad"),
+    "PHOTO-2026-11-21-13-16-34.jpg": ("shamokhi", 0.5),
+    "PHOTO-2026-11-21-13-19-19.jpg": ("atralia-elixir", 0.5),
+    "PHOTO-2026-11-21-13-20-24.jpg": ("atralia-elixir-dao", 0.55),
+    "PHOTO-2026-11-21-13-22-14.jpg": ("veneno-bianco", 0.5),
+    "PHOTO-2026-11-21-13-23-23.jpg": ("afnan-supremacy-not-only-intense", 0.5),
+    "PHOTO-2026-11-21-13-24-58.jpg": ("maison-luxe-midnight-amber", 0.5),
+    "PHOTO-2026-11-21-13-26-30.jpg": ("pink-cloud-sugar-mallow", 0.5),
+    "PHOTO-2026-11-21-13-31-10.jpg": ("lattafa-gift-set", 0.5),
+    "PHOTO-2026-11-21-13-33-07.jpg": ("khadlaj-island-dreams", 0.5),
+    "PHOTO-2026-11-21-13-34-47.jpg": ("lattafa-atlas", "pad"),
+    "PHOTO-2026-11-21-13-36-00.jpg": ("matelot", 0.5),
+}
 LOGOS = {"mark-dark": 72, "mark-light": 240, "wordmark-dark": 210, "wordmark-light": 390}
 IN_PLACE = ["og-flyer.jpg", "icon-192.png", "apple-touch-icon.png"]  # compressed, format kept
 SIZES = (240, 480)
@@ -84,6 +123,14 @@ def square(im: Image.Image, focus_y: float) -> Image.Image:
     left = (w - s) // 2
     top = int(round((h - s) * focus_y))
     return im.crop((left, top, left + s, top + s))
+
+
+def pad_square(im: Image.Image) -> Image.Image:
+    w, h = im.size
+    s = max(w, h)
+    bg = Image.new("RGB", (s, s), im.getpixel((0, 0)))
+    bg.paste(im, ((s - w) // 2, (s - h) // 2))
+    return bg
 
 
 def tinify_key() -> str | None:
@@ -188,13 +235,16 @@ def main():
 
     # 1) inspired-by masters from the raw photos (skipped where the raw photo isn't on this machine)
     jobs = []
-    for raw, (name, fy) in INSPIRED.items():
-        p = SRC / raw
+    sources = [(SRC / raw, name, fy) for raw, (name, fy) in INSPIRED.items()]
+    sources += [(NEW_SRC / raw, name, fy) for raw, (name, fy) in NEW.items()]
+    for p, name, fy in sources:
         if not p.exists():
             continue
 
         def make(p=p, fy=fy):
-            im = square(flatten(Image.open(p)), fy).resize((800, 800), Image.LANCZOS)
+            im = flatten(Image.open(p))
+            im = pad_square(im) if fy == "pad" else square(im, fy)
+            im = im.resize((800, 800), Image.LANCZOS)
             return webp_bytes(im, 80), webp_bytes(im, 95)
 
         jobs.append(Job(prod / f"{name}.webp", f"{sha(p.read_bytes())}:{fy}:800", make))

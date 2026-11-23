@@ -101,6 +101,60 @@
   "tiny": true,
   "bytes": 47870
  },
+ "public/img/products/afnan-supremacy-not-only-intense-240.webp": {
+  "src": "44f48e4ca8ca5e85:240",
+  "out": "99cb17b40877e81f",
+  "tiny": true,
+  "bytes": 3214
+ },
+ "public/img/products/afnan-supremacy-not-only-intense-480.webp": {
+  "src": "44f48e4ca8ca5e85:480",
+  "out": "055d471f8d853521",
+  "tiny": true,
+  "bytes": 10054
+ },
+ "public/img/products/afnan-supremacy-not-only-intense.webp": {
+  "src": "feef763309aa3a91:0.5:800",
+  "out": "44f48e4ca8ca5e85",
+  "tiny": true,
+  "bytes": 27742
+ },
+ "public/img/products/al-haramain-amber-oud-aqua-dubai-240.webp": {
+  "src": "45d57cfcf1080dcd:240",
+  "out": "9f8c0022a96f3466",
+  "tiny": true,
+  "bytes": 3718
+ },
+ "public/img/products/al-haramain-amber-oud-aqua-dubai-480.webp": {
+  "src": "45d57cfcf1080dcd:480",
+  "out": "4edba0109a377270",
+  "tiny": true,
+  "bytes": 9852
+ },
+ "public/img/products/al-haramain-amber-oud-aqua-dubai.webp": {
+  "src": "3bd12db01d04ac8e:0.5:800",
+  "out": "45d57cfcf1080dcd",
+  "tiny": true,
+  "bytes": 23078
+ },
+ "public/img/products/al-haramain-amber-oud-gold-240.webp": {
+  "src": "4a123903114fc6da:240",
+  "out": "8d55cc9ae8459a75",
+  "tiny": true,
+  "bytes": 2122
+ },
+ "public/img/products/al-haramain-amber-oud-gold-480.webp": {
+  "src": "4a123903114fc6da:480",
+  "out": "d7a31fa47ea9c725",
+  "tiny": true,
+  "bytes": 5256
+ },
+ "public/img/products/al-haramain-amber-oud-gold.webp": {
+  "src": "5688809e140980ea:0.5:800",
+  "out": "4a123903114fc6da",
+  "tiny": true,
+  "bytes": 9882
+ },
  "public/img/products/armaf-club-de-nuit-intense-240.webp": {
   "src": "9467629bc88e9271:240",
   "out": "3488627594a08117",
@@ -137,6 +191,24 @@
   "tiny": true,
   "bytes": 19870
  },
+ "public/img/products/assaf-tobacco-jam-240.webp": {
+  "src": "8fb1fd2b9f31f1da:240",
+  "out": "bee396adc0da4fb2",
+  "tiny": true,
+  "bytes": 8408
+ },
+ "public/img/products/assaf-tobacco-jam-480.webp": {
+  "src": "8fb1fd2b9f31f1da:480",
+  "out": "e5a5413918956dae",
+  "tiny": true,
+  "bytes": 22688
+ },
+ "public/img/products/assaf-tobacco-jam.webp": {
+  "src": "edfbbb3a79780e96:0.5:800",
+  "out": "8fb1fd2b9f31f1da",
+  "tiny": true,
+  "bytes": 47624
+ },
  "public/img/products/atlantis-extrait-240.webp": {
   "src": "0d93c03555109578:240",
   "out": "b9c027f3e5a89bb2",
@@ -154,6 +226,168 @@
   "out": "0d93c03555109578",
   "tiny": true,
   "bytes": 51952
+ },
+ "public/img/products/atralia-elixir-240.webp": {
+  "src": "71b4aa09281bc831:240",
+  "out": "b725c628ecd12f85",
+  "tiny": true,
+  "bytes": 5480
+ },
+ "public/img/products/atralia-elixir-480.webp": {
+  "src": "71b4aa09281bc831:480",
+  "out": "34e895014e4e1cf7",
+  "tiny": true,
+  "bytes": 15804
+ },
+ "public/img/products/atralia-elixir-dao-240.webp": {
+  "src": "637881017323bce8:240",
+  "out": "0503bbf33102e7e8",
+  "tiny": true,
+  "bytes": 5076
+ },
+ "public/img/products/atralia-elixir-dao-480.webp": {
+  "src": "637881017323bce8:480",
+  "out": "d9fb4c9970751171",
+  "tiny": true,
+  "bytes": 14048
+ },
+ "public/img/products/atralia-elixir-dao.webp": {
+  "src": "4f5d59090beeb5f7:0.55:800",
+  "out": "637881017323bce8",
+  "tiny": true,
+  "bytes": 29602
+ },
+ "public/img/products/atralia-elixir.webp": {
+  "src": "2120f375259b3748:0.5:800",
+  "out": "71b4aa09281bc831",
+  "tiny": true,
+  "bytes": 34444
+ },
+ "public/img/products/efolia-after-12-intense-240.webp": {
+  "src": "92216259f2b269a3:240",
+  "out": "e71a4efb1f243d57",
+  "tiny": true,
+  "bytes": 3408
+ },
+ "public/img/products/efolia-after-12-intense-480.webp": {
+  "src": "92216259f2b269a3:480",
+  "out": "cc23e4c016e7e5f2",
+  "tiny": true,
+  "bytes": 9464
+ },
+ "public/img/products/efolia-after-12-intense.webp": {
+  "src": "c5a814cd8c6df6c3:pad:800",
+  "out": "92216259f2b269a3",
+  "tiny": true,
+  "bytes": 21384
+ },
+ "public/img/products/fragrance-world-cocktail-intense-240.webp": {
+  "src": "c3b963d41033b9ec:240",
+  "out": "24cb60a24f8362d6",
+  "tiny": true,
+  "bytes": 7730
+ },
+ "public/img/products/fragrance-world-cocktail-intense-480.webp": {
+  "src": "c3b963d41033b9ec:480",
+  "out": "ba6b2ec400b9a70b",
+  "tiny": true,
+  "bytes": 20574
+ },
+ "public/img/products/fragrance-world-cocktail-intense.webp": {
+  "src": "3c1b15f5d06ab295:0.5:800",
+  "out": "c3b963d41033b9ec",
+  "tiny": true,
+  "bytes": 43138
+ },
+ "public/img/products/fragrance-world-extremely-unique-240.webp": {
+  "src": "d020c72ba7e7e0c5:240",
+  "out": "37ca10fd4c844c1d",
+  "tiny": true,
+  "bytes": 4612
+ },
+ "public/img/products/fragrance-world-extremely-unique-480.webp": {
+  "src": "d020c72ba7e7e0c5:480",
+  "out": "884c4e288fcd3ca1",
+  "tiny": true,
+  "bytes": 11070
+ },
+ "public/img/products/fragrance-world-extremely-unique.webp": {
+  "src": "a2bdd8b0cd5d9e0b:pad:800",
+  "out": "d020c72ba7e7e0c5",
+  "tiny": true,
+  "bytes": 21554
+ },
+ "public/img/products/fragrance-world-intense-noir-240.webp": {
+  "src": "a51ace2392b9328c:240",
+  "out": "cc1ec2499e1929d5",
+  "tiny": true,
+  "bytes": 2800
+ },
+ "public/img/products/fragrance-world-intense-noir-480.webp": {
+  "src": "a51ace2392b9328c:480",
+  "out": "0dc67c24f9fe5bda",
+  "tiny": true,
+  "bytes": 7002
+ },
+ "public/img/products/fragrance-world-intense-noir.webp": {
+  "src": "d53a71285e151d17:pad:800",
+  "out": "a51ace2392b9328c",
+  "tiny": true,
+  "bytes": 13542
+ },
+ "public/img/products/fragrance-world-oud-madness-240.webp": {
+  "src": "00e81810546e6cce:240",
+  "out": "ed03d7c6c3c289c6",
+  "tiny": true,
+  "bytes": 7416
+ },
+ "public/img/products/fragrance-world-oud-madness-480.webp": {
+  "src": "00e81810546e6cce:480",
+  "out": "66c1a1e7d445a284",
+  "tiny": true,
+  "bytes": 21372
+ },
+ "public/img/products/fragrance-world-oud-madness.webp": {
+  "src": "622cb3987d5f8ffa:0.5:800",
+  "out": "00e81810546e6cce",
+  "tiny": true,
+  "bytes": 46152
+ },
+ "public/img/products/fragrance-world-pegasus-240.webp": {
+  "src": "f88e872a3cd17d94:240",
+  "out": "ff9953319dae390d",
+  "tiny": true,
+  "bytes": 3894
+ },
+ "public/img/products/fragrance-world-pegasus-480.webp": {
+  "src": "f88e872a3cd17d94:480",
+  "out": "ccaf0ffe924c796b",
+  "tiny": true,
+  "bytes": 10592
+ },
+ "public/img/products/fragrance-world-pegasus.webp": {
+  "src": "27b0e9f8c6b62e7c:0.5:800",
+  "out": "f88e872a3cd17d94",
+  "tiny": true,
+  "bytes": 20578
+ },
+ "public/img/products/fragrance-world-proud-of-you-sandalo-240.webp": {
+  "src": "8bbc61eede34f7f4:240",
+  "out": "5bb6d8da62cd2dbc",
+  "tiny": true,
+  "bytes": 12410
+ },
+ "public/img/products/fragrance-world-proud-of-you-sandalo-480.webp": {
+  "src": "8bbc61eede34f7f4:480",
+  "out": "12851eb0a5a43eee",
+  "tiny": true,
+  "bytes": 27662
+ },
+ "public/img/products/fragrance-world-proud-of-you-sandalo.webp": {
+  "src": "1df4319d08fa0156:0.5:800",
+  "out": "8bbc61eede34f7f4",
+  "tiny": true,
+  "bytes": 49898
  },
  "public/img/products/french-avenue-aether-240.webp": {
   "src": "9517d47d7f709bfd:240",
@@ -245,6 +479,42 @@
   "tiny": true,
   "bytes": 53852
  },
+ "public/img/products/inspired-heroes-energy-240.webp": {
+  "src": "2d154c1a5101fd20:240",
+  "out": "4efabe16af55948d",
+  "tiny": true,
+  "bytes": 7662
+ },
+ "public/img/products/inspired-heroes-energy-480.webp": {
+  "src": "2d154c1a5101fd20:480",
+  "out": "a08c9c10209d29aa",
+  "tiny": true,
+  "bytes": 20790
+ },
+ "public/img/products/inspired-heroes-energy.webp": {
+  "src": "fcf3d1fd3f4a12a6:0.5:800",
+  "out": "2d154c1a5101fd20",
+  "tiny": true,
+  "bytes": 42022
+ },
+ "public/img/products/inspired-jpg-240.webp": {
+  "src": "a83012e2b9fe47a8:240",
+  "out": "83ed5350cf31afab",
+  "tiny": true,
+  "bytes": 3998
+ },
+ "public/img/products/inspired-jpg-480.webp": {
+  "src": "a83012e2b9fe47a8:480",
+  "out": "63e6a28e9b8e2a76",
+  "tiny": true,
+  "bytes": 10224
+ },
+ "public/img/products/inspired-jpg.webp": {
+  "src": "232092367980fdbc:0.6:800",
+  "out": "a83012e2b9fe47a8",
+  "tiny": true,
+  "bytes": 19294
+ },
  "public/img/products/inspired-nomade-240.webp": {
   "src": "53e58bb7fdb85604:240",
   "out": "097341aa9ebc3b4f",
@@ -262,6 +532,24 @@
   "out": "53e58bb7fdb85604",
   "tiny": true,
   "bytes": 20692
+ },
+ "public/img/products/inspired-richi-rich-240.webp": {
+  "src": "508d9d14128419a5:240",
+  "out": "b99c7cb6fcd7fcb7",
+  "tiny": true,
+  "bytes": 4224
+ },
+ "public/img/products/inspired-richi-rich-480.webp": {
+  "src": "508d9d14128419a5:480",
+  "out": "63e8e8ee91487a2e",
+  "tiny": true,
+  "bytes": 10998
+ },
+ "public/img/products/inspired-richi-rich.webp": {
+  "src": "03a517cad89fd6ed:0.6:800",
+  "out": "508d9d14128419a5",
+  "tiny": true,
+  "bytes": 20998
  },
  "public/img/products/inspired-spicebomb-240.webp": {
   "src": "6dfa4e4af47e96ca:240",
@@ -335,6 +623,42 @@
   "tiny": true,
   "bytes": 19394
  },
+ "public/img/products/khadlaj-island-dreams-240.webp": {
+  "src": "8548481929dfb589:240",
+  "out": "0241e44c007354a3",
+  "tiny": true,
+  "bytes": 3970
+ },
+ "public/img/products/khadlaj-island-dreams-480.webp": {
+  "src": "8548481929dfb589:480",
+  "out": "56088ced7f6cab29",
+  "tiny": true,
+  "bytes": 14940
+ },
+ "public/img/products/khadlaj-island-dreams.webp": {
+  "src": "c2a24d686ced0c14:0.5:800",
+  "out": "8548481929dfb589",
+  "tiny": true,
+  "bytes": 40078
+ },
+ "public/img/products/khadlaj-sara-240.webp": {
+  "src": "a22607e1efc68d73:240",
+  "out": "43b45e4a7cf72bf6",
+  "tiny": true,
+  "bytes": 2530
+ },
+ "public/img/products/khadlaj-sara-480.webp": {
+  "src": "a22607e1efc68d73:480",
+  "out": "868f3c67d9706d4c",
+  "tiny": true,
+  "bytes": 8004
+ },
+ "public/img/products/khadlaj-sara.webp": {
+  "src": "2f86e2aeb18cf575:pad:800",
+  "out": "a22607e1efc68d73",
+  "tiny": true,
+  "bytes": 18416
+ },
  "public/img/products/lattafa-art-of-universe-240.webp": {
   "src": "d94103ca9854b1d6:240",
   "out": "2d45aa391088ec7e",
@@ -353,6 +677,42 @@
   "tiny": true,
   "bytes": 21294
  },
+ "public/img/products/lattafa-asad-bourbon-240.webp": {
+  "src": "a85ea6705494d600:240",
+  "out": "faffb3ffc843fe7d",
+  "tiny": true,
+  "bytes": 6150
+ },
+ "public/img/products/lattafa-asad-bourbon-480.webp": {
+  "src": "a85ea6705494d600:480",
+  "out": "37fcdf4f441c69c6",
+  "tiny": true,
+  "bytes": 16336
+ },
+ "public/img/products/lattafa-asad-bourbon.webp": {
+  "src": "2c3463aceeb6f869:0.5:800",
+  "out": "a85ea6705494d600",
+  "tiny": true,
+  "bytes": 31696
+ },
+ "public/img/products/lattafa-atlas-240.webp": {
+  "src": "94805717e51fdd71:240",
+  "out": "022406b1dfc86204",
+  "tiny": true,
+  "bytes": 11546
+ },
+ "public/img/products/lattafa-atlas-480.webp": {
+  "src": "94805717e51fdd71:480",
+  "out": "f98d846f47bb2ed1",
+  "tiny": true,
+  "bytes": 33996
+ },
+ "public/img/products/lattafa-atlas.webp": {
+  "src": "3e840f0cb844d56d:pad:800",
+  "out": "94805717e51fdd71",
+  "tiny": true,
+  "bytes": 64374
+ },
  "public/img/products/lattafa-fakhar-240.webp": {
   "src": "4ff1df3222c85651:240",
   "out": "29172bbbfd62777d",
@@ -365,11 +725,65 @@
   "tiny": true,
   "bytes": 36788
  },
+ "public/img/products/lattafa-fakhar-black-240.webp": {
+  "src": "bc5f68ef899c92ed:240",
+  "out": "054240e8a3c503a9",
+  "tiny": true,
+  "bytes": 5820
+ },
+ "public/img/products/lattafa-fakhar-black-480.webp": {
+  "src": "bc5f68ef899c92ed:480",
+  "out": "67e206ec79f0156c",
+  "tiny": true,
+  "bytes": 17306
+ },
+ "public/img/products/lattafa-fakhar-black.webp": {
+  "src": "1759155a38be21c6:pad:800",
+  "out": "bc5f68ef899c92ed",
+  "tiny": true,
+  "bytes": 36688
+ },
+ "public/img/products/lattafa-fakhar-gold-240.webp": {
+  "src": "ece46bec866876e5:240",
+  "out": "24a6615efc5cf05a",
+  "tiny": true,
+  "bytes": 4232
+ },
+ "public/img/products/lattafa-fakhar-gold-480.webp": {
+  "src": "ece46bec866876e5:480",
+  "out": "fec2c2fa2ab75ce7",
+  "tiny": true,
+  "bytes": 11982
+ },
+ "public/img/products/lattafa-fakhar-gold.webp": {
+  "src": "01ae181bfa0bf57e:0.5:800",
+  "out": "ece46bec866876e5",
+  "tiny": true,
+  "bytes": 23900
+ },
  "public/img/products/lattafa-fakhar.webp": {
   "src": "31c3e3de2fbff625",
   "out": "4ff1df3222c85651",
   "tiny": true,
   "bytes": 83276
+ },
+ "public/img/products/lattafa-gift-set-240.webp": {
+  "src": "48a7534835bc6ce3:240",
+  "out": "aec7f1890be9f423",
+  "tiny": true,
+  "bytes": 6248
+ },
+ "public/img/products/lattafa-gift-set-480.webp": {
+  "src": "48a7534835bc6ce3:480",
+  "out": "bec04fb4372d7193",
+  "tiny": true,
+  "bytes": 14496
+ },
+ "public/img/products/lattafa-gift-set.webp": {
+  "src": "588e6a5af32d3d5d:0.5:800",
+  "out": "48a7534835bc6ce3",
+  "tiny": true,
+  "bytes": 27454
  },
  "public/img/products/lattafa-khamrah-waha-240.webp": {
   "src": "ffda2563fbe3e2fe:240",
@@ -406,6 +820,168 @@
   "out": "0ea47b2684593824",
   "tiny": true,
   "bytes": 29152
+ },
+ "public/img/products/maison-asrar-vanilla-voyage-240.webp": {
+  "src": "4d6f82459771bfd7:240",
+  "out": "6d2738ac332f2a6f",
+  "tiny": true,
+  "bytes": 3586
+ },
+ "public/img/products/maison-asrar-vanilla-voyage-480.webp": {
+  "src": "4d6f82459771bfd7:480",
+  "out": "9f2a96c8e81cf26a",
+  "tiny": true,
+  "bytes": 10346
+ },
+ "public/img/products/maison-asrar-vanilla-voyage.webp": {
+  "src": "b8d549f38fd2facd:0.5:800",
+  "out": "4d6f82459771bfd7",
+  "tiny": true,
+  "bytes": 22924
+ },
+ "public/img/products/maison-luxe-midnight-amber-240.webp": {
+  "src": "5d90553315db41fe:240",
+  "out": "65bb7f612e01fd24",
+  "tiny": true,
+  "bytes": 2662
+ },
+ "public/img/products/maison-luxe-midnight-amber-480.webp": {
+  "src": "5d90553315db41fe:480",
+  "out": "f00a7fe78de00f26",
+  "tiny": true,
+  "bytes": 7574
+ },
+ "public/img/products/maison-luxe-midnight-amber.webp": {
+  "src": "d6c784475b8b6dc7:0.5:800",
+  "out": "5d90553315db41fe",
+  "tiny": true,
+  "bytes": 16768
+ },
+ "public/img/products/matelot-240.webp": {
+  "src": "99e8cacf389770df:240",
+  "out": "c53c77d3077816a5",
+  "tiny": true,
+  "bytes": 10752
+ },
+ "public/img/products/matelot-480.webp": {
+  "src": "99e8cacf389770df:480",
+  "out": "6bf395462b8a4380",
+  "tiny": true,
+  "bytes": 28428
+ },
+ "public/img/products/matelot.webp": {
+  "src": "d26773505b76d58c:0.5:800",
+  "out": "99e8cacf389770df",
+  "tiny": true,
+  "bytes": 56574
+ },
+ "public/img/products/monark-240.webp": {
+  "src": "7112c91ac75e7d35:240",
+  "out": "efb6201f6325e39b",
+  "tiny": true,
+  "bytes": 2574
+ },
+ "public/img/products/monark-480.webp": {
+  "src": "7112c91ac75e7d35:480",
+  "out": "1cbc4f0db11067e4",
+  "tiny": true,
+  "bytes": 6310
+ },
+ "public/img/products/monark.webp": {
+  "src": "038d986b48d23186:pad:800",
+  "out": "7112c91ac75e7d35",
+  "tiny": true,
+  "bytes": 12298
+ },
+ "public/img/products/paris-corner-marshmallow-blush-240.webp": {
+  "src": "92438ec7706df73d:240",
+  "out": "36b40405b2d19cc1",
+  "tiny": true,
+  "bytes": 7154
+ },
+ "public/img/products/paris-corner-marshmallow-blush-480.webp": {
+  "src": "92438ec7706df73d:480",
+  "out": "16684c59c30a9126",
+  "tiny": true,
+  "bytes": 19944
+ },
+ "public/img/products/paris-corner-marshmallow-blush.webp": {
+  "src": "43e69dec3206b55a:0.5:800",
+  "out": "92438ec7706df73d",
+  "tiny": true,
+  "bytes": 40764
+ },
+ "public/img/products/pink-cloud-sugar-mallow-240.webp": {
+  "src": "3a90bab1d39ca49a:240",
+  "out": "699a10c375d24250",
+  "tiny": true,
+  "bytes": 5848
+ },
+ "public/img/products/pink-cloud-sugar-mallow-480.webp": {
+  "src": "3a90bab1d39ca49a:480",
+  "out": "598f17337cd8d563",
+  "tiny": true,
+  "bytes": 13840
+ },
+ "public/img/products/pink-cloud-sugar-mallow.webp": {
+  "src": "e628a2bafdd06d4d:0.5:800",
+  "out": "3a90bab1d39ca49a",
+  "tiny": true,
+  "bytes": 27646
+ },
+ "public/img/products/rasasi-hawas-ice-240.webp": {
+  "src": "1f29ba29340bffdf:240",
+  "out": "b8c6298b197deb6d",
+  "tiny": true,
+  "bytes": 4058
+ },
+ "public/img/products/rasasi-hawas-ice-480.webp": {
+  "src": "1f29ba29340bffdf:480",
+  "out": "fcae96907ea04e67",
+  "tiny": true,
+  "bytes": 12520
+ },
+ "public/img/products/rasasi-hawas-ice.webp": {
+  "src": "4644f40184b7cb39:0.5:800",
+  "out": "1f29ba29340bffdf",
+  "tiny": true,
+  "bytes": 28888
+ },
+ "public/img/products/rave-now-black-240.webp": {
+  "src": "7732b3ac0ef82cf7:240",
+  "out": "221f34b6f1f2e74a",
+  "tiny": true,
+  "bytes": 5532
+ },
+ "public/img/products/rave-now-black-480.webp": {
+  "src": "7732b3ac0ef82cf7:480",
+  "out": "4f2e857542149d27",
+  "tiny": true,
+  "bytes": 12172
+ },
+ "public/img/products/rave-now-black.webp": {
+  "src": "a94373accf998809:0.5:800",
+  "out": "7732b3ac0ef82cf7",
+  "tiny": true,
+  "bytes": 22346
+ },
+ "public/img/products/rayhaan-divine-240.webp": {
+  "src": "8897660317abf356:240",
+  "out": "e94d0e9900d942e7",
+  "tiny": true,
+  "bytes": 10150
+ },
+ "public/img/products/rayhaan-divine-480.webp": {
+  "src": "8897660317abf356:480",
+  "out": "172f1958f16426ed",
+  "tiny": true,
+  "bytes": 31184
+ },
+ "public/img/products/rayhaan-divine.webp": {
+  "src": "dc290f6e8f357bbf:0.5:800",
+  "out": "8897660317abf356",
+  "tiny": true,
+  "bytes": 64604
  },
  "public/img/products/riiffs-freeze-240.webp": {
   "src": "e7e46f519e677745:240",
@@ -460,6 +1036,42 @@
   "out": "3ff3345f74ac7834",
   "tiny": true,
   "bytes": 43194
+ },
+ "public/img/products/shamokhi-240.webp": {
+  "src": "3a042ad1b3698546:240",
+  "out": "bbf54ff3a823998b",
+  "tiny": true,
+  "bytes": 12798
+ },
+ "public/img/products/shamokhi-480.webp": {
+  "src": "3a042ad1b3698546:480",
+  "out": "8739d4540832b58d",
+  "tiny": true,
+  "bytes": 35662
+ },
+ "public/img/products/shamokhi.webp": {
+  "src": "26638166086483ee:0.5:800",
+  "out": "3a042ad1b3698546",
+  "tiny": true,
+  "bytes": 67060
+ },
+ "public/img/products/veneno-bianco-240.webp": {
+  "src": "076383ef076fdf35:240",
+  "out": "1c72754e0db338f3",
+  "tiny": true,
+  "bytes": 2492
+ },
+ "public/img/products/veneno-bianco-480.webp": {
+  "src": "076383ef076fdf35:480",
+  "out": "2a256e1c065908fa",
+  "tiny": true,
+  "bytes": 7574
+ },
+ "public/img/products/veneno-bianco.webp": {
+  "src": "6919b6e7ec324e83:0.5:800",
+  "out": "076383ef076fdf35",
+  "tiny": true,
+  "bytes": 19212
  },
  "public/img/shampoo-240.webp": {
   "src": "78cff39e64782f57:240",

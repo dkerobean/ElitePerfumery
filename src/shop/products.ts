@@ -54,6 +54,17 @@ const SETS: Product[] = [
     badge: 'Black Friday',
     href: '/#build',
   },
+  {
+    id: 'lattafa-gift-set',
+    line: 'Lattafa',
+    name: 'Lattafa Gift Set',
+    category: 'sets',
+    for: ['unisex'],
+    price: 300,
+    notes: 'A boxed set of Lattafa miniatures',
+    img: P + 'lattafa-gift-set.webp',
+    badge: 'New',
+  },
 ];
 
 /* ---------------- Arabian & niche perfumes (photos from her catalogue) ---------------- */
@@ -81,10 +92,10 @@ const PERFUMES: Product[] = [
   { id: 'lattafa-vintage-radio', line: 'Lattafa', name: 'Vintage Radio', category: 'perfume', for: ['unisex'], size: '100ml · Eau de parfum', price: 400, img: P + 'lattafa-vintage-radio.webp' },
   { id: 'lattafa-art-of-universe', line: 'Lattafa', name: 'Art of Universe', category: 'perfume', for: ['unisex'], size: '100ml · Eau de parfum', price: 400, img: P + 'lattafa-art-of-universe.webp' },
   { id: 'armaf-infinity', line: 'Armaf', name: 'Infinity', category: 'perfume', for: ['unisex'], size: 'Eau de parfum', price: 400, img: P + 'armaf-infinity.webp' },
-  // Photos she shared without a price → shown as "Price on WhatsApp". Add the price when known.
+  // Riiffs: Freeze and Momento prices came with the new-arrivals list (21 Nov 2026). Privé Gold still has no price.
   { id: 'riiffs-prive-gold', line: 'Riiffs', name: 'Privé Gold', category: 'perfume', for: ['unisex'], size: 'Eau de parfum', price: null, img: P + 'riiffs-prive-gold.webp' },
-  { id: 'riiffs-freeze', line: 'Riiffs', name: 'Freeze', category: 'perfume', for: ['unisex'], vibe: 'fresh', size: 'Eau de parfum', price: null, img: P + 'riiffs-freeze.webp' },
-  { id: 'riiffs-momento', line: 'Riiffs', name: 'Momento', category: 'perfume', for: ['unisex'], size: '100ml · Extrait de parfum', price: null, img: P + 'riiffs-momento.webp' },
+  { id: 'riiffs-freeze', line: 'Riiffs', name: 'Freeze', category: 'perfume', for: ['unisex'], vibe: 'fresh', size: 'Eau de parfum', price: 350, img: P + 'riiffs-freeze.webp' },
+  { id: 'riiffs-momento', line: 'Riiffs', name: 'Momento', category: 'perfume', for: ['unisex'], size: '100ml · Extrait de parfum', price: 320, img: P + 'riiffs-momento.webp' },
   {
     id: 'gloria-wanted-279',
     line: 'Gloria Perfume',
@@ -97,6 +108,50 @@ const PERFUMES: Product[] = [
     description: 'The 55ml Gloria eau de parfum from our Combo Box. Ask us on WhatsApp for the single-bottle price.',
     img: '/img/perfume.webp',
   },
+];
+
+/* ---------------- New arrivals (photos + prices from her WhatsApp, 21 Nov 2026) ---------------- */
+const n = (
+  id: string,
+  line: string | undefined,
+  name: string,
+  price: number,
+  forWho: ForId[],
+  vibe?: VibeId,
+  size = 'Eau de parfum'
+): Product => ({ id, line, name, category: 'perfume', for: forWho, vibe, size, price, img: `${P}${id}.webp`, badge: 'New' });
+
+const NEW_ARRIVALS: Product[] = [
+  n('al-haramain-amber-oud-aqua-dubai', 'Al Haramain', 'Amber Oud Aqua Dubai', 800, ['unisex'], 'fresh'),
+  n('al-haramain-amber-oud-gold', 'Al Haramain', 'Amber Oud Gold Edition', 800, ['unisex'], 'sweet'),
+  n('afnan-supremacy-not-only-intense', 'Afnan', 'Supremacy Not Only Intense', 650, ['him'], 'woody', 'Extrait de parfum'),
+  n('assaf-tobacco-jam', 'Assaf', 'Tobacco Jam 50', 620, ['unisex'], 'sweet'),
+  n('paris-corner-marshmallow-blush', 'Paris Corner', 'Marshmallow Blush', 400, ['her'], 'sweet'),
+  n('rasasi-hawas-ice', 'Rasasi', 'Hawas Ice', 400, ['him'], 'fresh'),
+  n('veneno-bianco', undefined, 'Veneno Bianco', 400, ['unisex']),
+  n('lattafa-atlas', 'Lattafa', 'Atlas', 400, ['unisex'], 'fresh'),
+  n('lattafa-fakhar-black', 'Lattafa', 'Fakhar Black', 380, ['him'], 'fresh'),
+  n('lattafa-fakhar-gold', 'Lattafa', 'Fakhar Gold', 380, ['unisex'], 'sweet', 'Extrait de parfum'),
+  n('lattafa-asad-bourbon', 'Lattafa', 'Asad Bourbon', 380, ['him'], 'woody'),
+  n('atralia-elixir', 'Atralia', 'Elixir', 380, ['unisex'], 'sweet'),
+  n('atralia-elixir-dao', 'Atralia', 'Elixir Dao', 380, ['unisex'], 'woody'),
+  n('maison-luxe-midnight-amber', 'Maison Luxe', 'Midnight Amber', 380, ['unisex'], 'woody'),
+  n('pink-cloud-sugar-mallow', undefined, 'Pink Cloud Sugar Mallow', 380, ['her'], 'sweet'),
+  n('rayhaan-divine', 'Rayhaan', 'Divine', 350, ['her'], 'sweet'),
+  n('maison-asrar-vanilla-voyage', 'Maison Asrar', 'Vanilla Voyage', 350, ['unisex'], 'sweet'),
+  n('khadlaj-sara', 'Khadlaj', 'Sara', 270, ['her'], 'sweet'),
+  n('khadlaj-island-dreams', 'Khadlaj', 'Island Dreams', 270, ['unisex'], 'fresh'),
+  n('fragrance-world-oud-madness', 'Fragrance World', 'Oud Madness', 250, ['unisex'], 'woody'),
+  n('rave-now-black', 'Rave', 'Now Black', 250, ['him'], 'woody'),
+  n('shamokhi', undefined, 'Shamokhi', 250, ['unisex'], 'woody'),
+  n('monark', undefined, 'Monark', 230, ['him'], 'woody'),
+  n('fragrance-world-intense-noir', 'Fragrance World', 'Intense Noir', 200, ['him'], 'woody'),
+  n('efolia-after-12-intense', 'Efolia', 'After 12 Intense', 190, ['him'], 'sweet'),
+  n('fragrance-world-pegasus', 'Fragrance World', 'Pegasus', 180, ['him'], 'sweet'),
+  n('fragrance-world-proud-of-you-sandalo', 'Fragrance World', 'Proud of You Sandalo', 180, ['unisex'], 'woody'),
+  n('fragrance-world-cocktail-intense', 'Fragrance World', 'Cocktail Intense', 180, ['unisex'], 'sweet'),
+  n('fragrance-world-extremely-unique', 'Fragrance World', 'Extremely Unique', 180, ['unisex'], 'sweet'),
+  n('matelot', undefined, 'Matelot', 180, ['him'], 'fresh'),
 ];
 
 /* ---------------- Inspired-by collection: GH₵250 each ----------------
@@ -133,14 +188,13 @@ const INSPIRED: Product[] = [
   inspired('champion', 'Champion', 'Invictus Elixir', ['him'], 'sweet', GLORIA),
   inspired('stronger', 'Stronger', 'Stronger With You', ['him'], 'sweet', GLORIA),
   inspired('badboy', 'Badboy', 'Carolina Herrera Bad Boy', ['him'], 'woody', GLORIA),
-  // No photos sent yet for these three: drawn bottle shown. Add the photo, then delete `photo: false`.
-  inspired('richi-rich', 'Richi Rich', 'Paco Rabanne 1 Million', ['him'], 'sweet', { photo: false }),
-  inspired('heroes-energy', 'Heroes Energy', 'Versace Eros Energy', ['him'], 'fresh', { photo: false }),
-  inspired('jpg', 'JPG', 'Jean Paul Gaultier Le Male', ['him'], 'sweet', { photo: false }),
+  inspired('richi-rich', 'Richi Rich', 'Paco Rabanne 1 Million', ['him'], 'sweet', GLORIA),
+  inspired('heroes-energy', 'Heroes Energy', 'Versace Eros Energy', ['him'], 'fresh', GLORIA),
+  inspired('jpg', 'JPG', 'Jean Paul Gaultier Le Male', ['him'], 'sweet', GLORIA),
   inspired('nomade', 'Nomade', 'Louis Vuitton Ombre Nomade', ['unisex'], 'woody', { line: 'Lorinna Paris', size: '50ml · Extrait de parfum' }),
 ];
 
-export const PRODUCTS: Product[] = [...SETS, ...PERFUMES, ...INSPIRED];
+export const PRODUCTS: Product[] = [...SETS, ...NEW_ARRIVALS, ...PERFUMES, ...INSPIRED];
 
 export const CATEGORY_LABEL: Record<Category, string> = {
   perfume: 'Perfume',
