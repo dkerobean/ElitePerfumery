@@ -764,3 +764,29 @@ html.is-locked body {
     animation: none;
   }
 }
+
+/* Bronya promo: the flyer instead of a cut-out */
+.promos {
+  display: grid;
+  gap: 12px;
+}
+.promo-photo img {
+  width: min(calc(100% - 44px), 340px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 18px;
+  margin: 14px 0 22px;
+  filter: none;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 720px) {
+  .promo-photo img {
+    width: min(78%, 360px);
+    margin: 32px 0;
+  }
+}
+
+/* leave room for the sticky header + filters when jumping to the products */
+#products {
+  scroll-margin-top: 150px;
+}

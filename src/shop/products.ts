@@ -40,6 +40,20 @@ const P = '/img/products/';
 /* ---------------- Gift sets ---------------- */
 const SETS: Product[] = [
   {
+    id: 'bronya-combo',
+    name: 'Bronya Combo',
+    line: 'Special promo',
+    category: 'sets',
+    for: ['him', 'unisex'],
+    size: 'Watch + 55ml perfume',
+    price: 350,
+    notes: '55ml Gloria perfume and a classic watch',
+    description:
+      'A classic watch in its gift box (gold bracelet or brown leather) plus a 55ml Gloria eau de parfum. Tell us your watch and scent on WhatsApp when you order.',
+    img: P + 'bronya-combo.webp',
+    badge: 'Bronya',
+  },
+  {
     id: 'black-friday-combo',
     name: 'Black Friday Combo Box',
     line: 'Limited offer',

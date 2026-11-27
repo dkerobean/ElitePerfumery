@@ -203,7 +203,28 @@ export function Shop() {
           </div>
         </header>
 
-        <section className="wrap" aria-label="Black Friday offer">
+        <section className="wrap promos" aria-label="Offers">
+          <a
+            className="promo promo-photo"
+            href="#products"
+            data-reveal
+            onClick={() => {
+              setWho('all');
+              setKind('sets');
+            }}
+          >
+            <div className="promo-copy">
+              <p className="eyebrow light">Bronya Combo · Special promo</p>
+              <h2>
+                55ml Gloria perfume and a classic watch, <em>all @ {money(350)}</em>
+              </h2>
+              <p>Choose a gold or leather watch, and your Gloria scent, when you order.</p>
+              <span className="promo-go">
+                See the combo <ArrowRight size={16} />
+              </span>
+            </div>
+            <img src={imgUrl('/img/bronya-flyer.webp')} srcSet={srcSet('/img/bronya-flyer.webp', 720)} sizes="(min-width: 900px) 360px, 80vw" decoding="async" alt="Bronya Combo flyer: 55ml Gloria perfume and a classic watch, all at GH₵350" width={720} height={900} />
+          </a>
           <a className="promo" href="/#build" data-reveal>
             <div className="promo-copy">
               <p className="eyebrow light">Black Friday · Limited</p>

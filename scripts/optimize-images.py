@@ -50,7 +50,8 @@ INSPIRED = {
     "8576_1200x1755 (2).jpg": ("inspired-nomade", 0.95),
 }
 # Raw photo in "/new perfumes"  ->  (output name, vertical focus 0=top 1=bottom, or "pad")
-# "pad" keeps the whole photo and fills the sides with its corner colour instead of cropping.
+# "pad" keeps the whole photo and fills the sides with its corner colour instead of cropping;
+# "blur" keeps the whole photo on a blurred copy of itself.
 NEW_SRC = ROOT / "new perfumes"
 NEW = {
     "PHOTO-2026-11-21-10-19-10.jpg": ("rayhaan-divine", 0.5),
@@ -87,6 +88,8 @@ NEW = {
     "PHOTO-2026-11-21-13-33-07.jpg": ("khadlaj-island-dreams", 0.5),
     "PHOTO-2026-11-21-13-34-47.jpg": ("lattafa-atlas", "pad"),
     "PHOTO-2026-11-21-13-36-00.jpg": ("matelot", 0.5),
+    # Bronya (Christmas) combo: the promo flyer, shown whole on a blurred copy of itself
+    "bronya-flyer.webp": ("bronya-combo", "blur"),
 }
 LOGOS = {"mark-dark": 72, "mark-light": 240, "wordmark-dark": 210, "wordmark-light": 390}
 IN_PLACE = ["og-flyer.jpg", "icon-192.png", "apple-touch-icon.png"]  # compressed, format kept
@@ -129,6 +132,17 @@ def pad_square(im: Image.Image) -> Image.Image:
     w, h = im.size
     s = max(w, h)
     bg = Image.new("RGB", (s, s), im.getpixel((0, 0)))
+    bg.paste(im, ((s - w) // 2, (s - h) // 2))
+    return bg
+
+
+def blur_square(im: Image.Image) -> Image.Image:
+    """Whole photo on a blurred, zoomed copy of itself (no flat colour bars)."""
+    from PIL import ImageFilter
+
+    w, h = im.size
+    s = max(w, h)
+    bg = square(im, 0.5).resize((s, s), Image.LANCZOS).filter(ImageFilter.GaussianBlur(s // 30))
     bg.paste(im, ((s - w) // 2, (s - h) // 2))
     return bg
 
@@ -243,7 +257,7 @@ def main():
 
         def make(p=p, fy=fy):
             im = flatten(Image.open(p))
-            im = pad_square(im) if fy == "pad" else square(im, fy)
+            im = pad_square(im) if fy == "pad" else blur_square(im) if fy == "blur" else square(im, fy)
             im = im.resize((800, 800), Image.LANCZOS)
             return webp_bytes(im, 80), webp_bytes(im, 95)
 
