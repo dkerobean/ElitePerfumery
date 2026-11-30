@@ -1891,3 +1891,86 @@ fieldset.zone-set:focus {
     transition: none;
   }
 }
+
+/* ---------- checkout extras (only shown when the backend is switched on) ---------- */
+.optin {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.optin input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--wine);
+}
+.promo-open {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.promo-field,
+.notify-back {
+  margin-top: 6px;
+}
+.promo-row {
+  display: flex;
+  gap: 8px;
+}
+.promo-row input {
+  flex: 1;
+  min-width: 0;
+}
+.promo-row .btn {
+  flex: none;
+  min-height: 48px;
+  padding: 0 18px;
+}
+.promo-ok {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--wine);
+}
+.paid-banner {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 32px));
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #1d7a46;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+}
+.paid-banner.is-bad {
+  background: var(--wine);
+}
+.paid-banner p {
+  flex: 1;
+  margin: 0;
+}
+.paid-banner button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}

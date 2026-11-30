@@ -1,26 +1,28 @@
-import {
-  BRAND,
-  DEALS,
-  OFFER,
-  ZONES,
-  money,
-  type DealId,
-  type ZoneId,
-} from '../config';
+import { BRAND, DEALS, OFFER, money, type DealId } from '../config';
+import { live } from './live';
 
 /** Delivery details: shared by the Combo builder and the shop bag. */
 export interface Delivery {
-  zone: ZoneId | null;
+  zone: string | null;
   area: string;
   phone: string;
   name: string;
+  /** Agreed to get offers by text (only asked when the backend is on). */
+  marketingOptIn?: boolean;
 }
 
 export const EMPTY_DELIVERY: Delivery = { zone: null, area: '', phone: '', name: '' };
 
+/** A discount code the backend accepted. */
+export interface Promo {
+  code: string;
+  discount: number;
+}
+
 /** The Combo checkout asks for delivery details only; it's always one box (more can be agreed on chat). */
 export interface Order extends Delivery {
   deal: DealId;
+  promo?: Promo | null;
 }
 
 export const EMPTY_ORDER: Order = {
@@ -32,11 +34,13 @@ export const EMPTY_ORDER: Order = {
 };
 
 export function summarize(o: Order) {
-  const deal = DEALS.find((d) => d.id === o.deal) ?? DEALS[0];
-  const zone = ZONES.find((z) => z.id === o.zone) ?? null;
+  const base = DEALS.find((d) => d.id === o.deal) ?? DEALS[0];
+  const deal = { ...base, price: live().comboPrice * base.boxes };
+  const zone = zoneOf(o.zone);
   const fee = zone?.fee ?? null;
-  const total = deal.price + (fee ?? 0);
-  return { deal, zone, fee, total, feeKnown: fee !== null };
+  const discount = o.promo?.discount ?? 0;
+  const total = deal.price - discount + (fee ?? 0);
+  return { deal, zone, fee, discount, total, feeKnown: fee !== null };
 }
 
 /* ---------- Phone ---------- */
@@ -79,7 +83,7 @@ export function makeRef() {
   return `EP-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
-export const zoneOf = (id: ZoneId | null) => ZONES.find((z) => z.id === id) ?? null;
+export const zoneOf = (id: string | null) => live().zones.find((z) => z.id === id) ?? null;
 
 /** The shared DELIVERY DETAILS block used in every WhatsApp order. */
 export function deliveryLines(d: Delivery) {
@@ -112,10 +116,11 @@ export function orderMessage(o: Order, ref: string) {
     ``,
     `*PAYMENT (pay on delivery)*`,
     `• Items: ${money(s.deal.price)}`,
+    ...(o.promo ? [`• Discount (${o.promo.code}): -${money(o.promo.discount)}`] : []),
     `• Delivery: ${s.zone ? (s.feeKnown ? money(s.fee!) : 'To be confirmed') : 'To be confirmed'}`,
     s.feeKnown
       ? `• *Total: ${money(s.total)}*`
-      : `• *Total: ${money(s.deal.price)} + delivery fee*`,
+      : `• *Total: ${money(s.deal.price - s.discount)} + delivery fee*`,
     ``,
     s.feeKnown
       ? `Please confirm my order and delivery time. Thank you!`

@@ -11,19 +11,22 @@ import {
   type Order,
 } from '../lib/order';
 import { WhatsAppIcon } from './Icons';
+import { OffersOptIn, PayNowButton, PromoField } from './CheckoutExtras';
+import type { useOrderSync } from '../lib/useOrderSync';
 import { DeliveryForm, focusFirstError } from './DeliveryForm';
 
 interface Props {
   order: Order;
   setOrder: (fn: (o: Order) => Order) => void;
   orderRef: string;
+  sync: ReturnType<typeof useOrderSync>;
 }
 
 /**
  * The Combo checkout: delivery details only. One box per order; scent requests and
  * extra boxes are handled in the WhatsApp chat.
  */
-export function Builder({ order, setOrder, orderRef }: Props) {
+export function Builder({ order, setOrder, orderRef, sync }: Props) {
   const [sent, setSent] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
   const [started, setStarted] = useState(false);
@@ -41,6 +44,7 @@ export function Builder({ order, setOrder, orderRef }: Props) {
     }
     setSent(true);
     track('Lead', s.total);
+    sync.submit();
     openWhatsApp(waLink(message), e);
   };
 
@@ -76,19 +80,31 @@ export function Builder({ order, setOrder, orderRef }: Props) {
                 showErrors={showErrors}
                 title="Your delivery details"
               />
+              <OffersOptIn checked={!!order.marketingOptIn} onChange={(v) => setOrder((o) => ({ ...o, marketingOptIn: v }))} />
+              <PromoField
+                promo={order.promo ?? null}
+                onChange={(promo) => setOrder((o) => ({ ...o, promo }))}
+                quote={{ source: 'combo', items: [], zone: order.zone }}
+              />
 
               <div className="receipt">
                 <div className="r-row">
                   <span>Combo Box (8 items)</span>
                   <span>{money(s.deal.price)}</span>
                 </div>
+                {s.discount > 0 && (
+                  <div className="r-row">
+                    <span>Discount ({order.promo?.code})</span>
+                    <span>−{money(s.discount)}</span>
+                  </div>
+                )}
                 <div className="r-row">
                   <span>Delivery{s.zone ? ` · ${s.zone.label}` : ''}</span>
                   <span>{!s.zone ? 'Choose area' : s.fee !== null ? money(s.fee) : 'Confirmed on chat'}</span>
                 </div>
                 <div className="r-row r-total">
                   <span>{s.zone && !s.feeKnown ? 'Subtotal + delivery' : 'Pay on delivery'}</span>
-                  <span>{money(s.zone && !s.feeKnown ? s.deal.price : s.total)}</span>
+                  <span>{money(s.zone && !s.feeKnown ? s.deal.price - s.discount : s.total)}</span>
                 </div>
               </div>
 
@@ -102,6 +118,14 @@ export function Builder({ order, setOrder, orderRef }: Props) {
                 <WhatsAppIcon size={20} />
                 Claim deal on WhatsApp
               </a>
+              <PayNowButton
+                ready={ready}
+                onPay={sync.payNow}
+                onNotReady={() => {
+                  setShowErrors(true);
+                  focusFirstError(errors);
+                }}
+              />
               <p className="b-assure" role="status">
                 {sent
                   ? 'WhatsApp is opening with your order filled in. Just press send.'

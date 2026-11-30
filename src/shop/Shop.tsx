@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BRAND, OFFER, imgUrl, money, srcSet, type ForId } from '../config';
-import { useOrderRef, useRevealOnScroll } from '../lib/hooks';
+import { useRevealOnScroll } from '../lib/hooks';
+import { loadLive, useLive } from '../lib/live';
+import { useOrderSync, usePaymentReturn } from '../lib/useOrderSync';
+import { NotifyWhenBack, OffersOptIn, PaidBanner, PayNowButton, PromoField } from '../components/CheckoutExtras';
 import {
   EMPTY_DELIVERY,
   isComplete,
@@ -10,13 +13,14 @@ import {
   validate,
   waLink,
   type Delivery,
+  type Promo,
 } from '../lib/order';
 import { Announce, Nav } from '../components/Chrome';
 import { DeliveryForm, focusFirstError } from '../components/DeliveryForm';
 import { Footer, TrustStrip } from '../components/Sections';
 import { ArrowLeft, ArrowRight, Chat, Plus, WhatsAppIcon } from '../components/Icons';
 import { bagSummary, enquiryMessage, shopMessage, useBag } from './bag';
-import { CATEGORY_LABEL, PRODUCTS, type Product } from './products';
+import { CATEGORY_LABEL, type Product } from './products';
 
 /* ---------------- small pieces ---------------- */
 
@@ -100,15 +104,19 @@ const KIND_ALL: { id: Kind; label: string }[] = [
   { id: 'body', label: 'Body care' },
 ];
 const isCategoryKind = (k: Kind): k is 'inspired' | 'sets' | 'body' => k === 'inspired' || k === 'sets' || k === 'body';
-// only show chips that would return something
-const KIND = KIND_ALL.filter(
-  (k) => k.id === 'all' || PRODUCTS.some((p) => (isCategoryKind(k.id) ? p.category === k.id : p.vibe === k.id))
-);
 
 /* ---------------- page ---------------- */
 
 export function Shop() {
   useRevealOnScroll();
+  const { products } = useLive();
+  useEffect(loadLive, []);
+  const [paid, closePaid] = usePaymentReturn();
+  // only show chips that would return something
+  const KIND = useMemo(
+    () => KIND_ALL.filter((k) => k.id === 'all' || products.some((p) => (isCategoryKind(k.id) ? p.category === k.id : p.vibe === k.id))),
+    [products]
+  );
   const { bag, add, set, clear } = useBag();
   const [who, setWho] = useState<Who>('all');
   const [kind, setKind] = useState<Kind>('all');
@@ -119,7 +127,7 @@ export function Shop() {
   const toastTimer = useRef<number>(0);
 
   const items = useMemo(() => {
-    let list = PRODUCTS.filter((p) => {
+    let list = products.filter((p) => {
       // unisex scents suit everyone, so they also appear under For him / For her
       if (who !== 'all' && !p.for.includes(who) && !p.for.includes('unisex')) return false;
       if (isCategoryKind(kind)) return p.category === kind;
@@ -132,7 +140,7 @@ export function Shop() {
     }
     // sold-out always last
     return [...list.filter((p) => !p.soldOut), ...list.filter((p) => p.soldOut)];
-  }, [who, kind, sort]);
+  }, [products, who, kind, sort]);
 
   const count = Object.values(bag).reduce((a, b) => a + b, 0);
 
@@ -216,14 +224,21 @@ export function Shop() {
             <div className="promo-copy">
               <p className="eyebrow light">Bronya Combo · Special promo</p>
               <h2>
-                55ml Gloria perfume and a classic watch, <em>all @ {money(350)}</em>
+                1 watch + 1 Gloria perfume, <em>all @ {money(350)}</em>
               </h2>
-              <p>Choose a gold or leather watch, and your Gloria scent, when you order.</p>
+              <p>
+                You get <strong>one</strong> classic watch. The flyer shows two so you can pick: gold bracelet <em>or</em> brown leather. Plus a 55ml Gloria perfume.
+              </p>
               <span className="promo-go">
                 See the combo <ArrowRight size={16} />
               </span>
             </div>
-            <img src={imgUrl('/img/bronya-flyer.webp')} srcSet={srcSet('/img/bronya-flyer.webp', 720)} sizes="(min-width: 900px) 360px, 80vw" decoding="async" alt="Bronya Combo flyer: 55ml Gloria perfume and a classic watch, all at GH₵350" width={720} height={900} />
+            <span className="promo-flyer">
+              <img src={imgUrl('/img/bronya-flyer.webp')} srcSet={srcSet('/img/bronya-flyer.webp', 720)} sizes="(min-width: 900px) 360px, 80vw" decoding="async" alt="Bronya Combo flyer showing the two watches to choose from and a 55ml Gloria perfume, all at GH₵350" width={720} height={900} />
+              <span className="flyer-tag">
+                <ArrowRight size={14} className="up" /> You get 1 watch: pick gold or leather
+              </span>
+            </span>
           </a>
           <a className="promo" href="/#build" data-reveal>
             <div className="promo-copy">
@@ -334,6 +349,7 @@ export function Shop() {
         <TrustStrip />
       </main>
       <Footer />
+      <PaidBanner result={paid} onClose={closePaid} />
 
       {/* mobile bag bar */}
       <div className={`sticky ${count > 0 && !bagOpen && !open ? 'is-shown' : ''}`} aria-hidden={!(count > 0)}>
@@ -414,9 +430,12 @@ function ProductSheet({ p, onClose, onAdd }: { p: Product; onClose: () => void; 
           </div>
 
           {p.soldOut ? (
-            <a className="btn btn-dark btn-lg btn-block" href={ask} target="_blank" rel="noopener" onClick={(e) => openWhatsApp(ask, e)}>
-              Sold out: ask when it’s back
-            </a>
+            <>
+              <NotifyWhenBack productId={p.id} />
+              <a className="btn btn-dark btn-lg btn-block" href={ask} target="_blank" rel="noopener" onClick={(e) => openWhatsApp(ask, e)}>
+                Sold out: ask when it’s back
+              </a>
+            </>
           ) : p.price === null ? (
             <a className="btn btn-wa btn-lg btn-block" href={ask} target="_blank" rel="noopener" onClick={(e) => openWhatsApp(ask, e)}>
               <WhatsAppIcon size={20} /> Ask for price on WhatsApp
@@ -449,11 +468,21 @@ function BagDrawer({
   const [stage, setStage] = useState<'bag' | 'checkout' | 'sent'>('bag');
   const [d, setD] = useState<Delivery>(EMPTY_DELIVERY);
   const [showErrors, setShowErrors] = useState(false);
-  const ref = useOrderRef();
-  const s = bagSummary(bag, d);
+  const [promo, setPromo] = useState<Promo | null>(null);
+  const s = bagSummary(bag, d, promo);
   const errors = validate(d);
   const ready = isComplete(d) && s.count > 0;
-  const msg = shopMessage(bag, d, ref);
+  const items = s.lines.map((l) => ({ productId: l.product.id, qty: l.qty }));
+  const sync = useOrderSync(
+    ready
+      ? { source: 'shop', items, zone: d.zone, area: d.area, phone: d.phone, name: d.name, marketingOptIn: !!d.marketingOptIn, promoCode: promo?.code ?? null }
+      : null
+  );
+  const ref = sync.ref;
+  const msg = shopMessage(bag, d, ref, promo);
+  // a changed bag can change what a code is worth: ask for it again
+  const bagKey = JSON.stringify(bag);
+  useEffect(() => setPromo(null), [bagKey]);
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -469,6 +498,7 @@ function BagDrawer({
     }
     track('Lead', s.total);
     setStage('sent');
+    sync.submit();
     openWhatsApp(waLink(msg), e);
   };
 
@@ -497,7 +527,7 @@ function BagDrawer({
               <a className="btn btn-wa btn-block" href={waLink(msg)} target="_blank" rel="noopener" onClick={(e) => openWhatsApp(waLink(msg), e)}>
                 <WhatsAppIcon size={18} /> Open WhatsApp again
               </a>
-              <button type="button" className="btn-text dark" onClick={() => { clear(); onClose(); }}>
+              <button type="button" className="btn-text dark" onClick={() => { clear(); sync.reset(); onClose(); }}>
                 I’ve sent it, empty my bag
               </button>
             </div>
@@ -541,6 +571,8 @@ function BagDrawer({
           ) : (
             <div className="checkout">
               <DeliveryForm value={d} onChange={(patch) => setD((v) => ({ ...v, ...patch }))} errors={errors} showErrors={showErrors} idp="bag" />
+              <OffersOptIn idp="bag" checked={!!d.marketingOptIn} onChange={(v) => setD((x) => ({ ...x, marketingOptIn: v }))} />
+              <PromoField promo={promo} onChange={setPromo} quote={{ source: 'shop', items, zone: d.zone }} />
             </div>
           )}
         </div>
@@ -555,6 +587,12 @@ function BagDrawer({
                   {s.hasUnpriced ? ' +' : ''}
                 </span>
               </div>
+              {s.discount > 0 && (
+                <div className="r-row">
+                  <span>Discount ({promo?.code})</span>
+                  <span>−{money(s.discount)}</span>
+                </div>
+              )}
               <div className="r-row">
                 <span>Delivery{s.zone ? ` · ${s.zone.label}` : ''}</span>
                 <span>{!s.zone ? 'Next step' : s.feeKnown ? money(s.fee!) : 'Confirmed on chat'}</span>
@@ -572,6 +610,16 @@ function BagDrawer({
               <a className="btn btn-wa btn-lg btn-block" href={waLink(msg)} target="_blank" rel="noopener" onClick={send}>
                 <WhatsAppIcon size={20} /> Send order on WhatsApp
               </a>
+            )}
+            {stage === 'checkout' && (
+              <PayNowButton
+                ready={ready}
+                onPay={sync.payNow}
+                onNotReady={() => {
+                  setShowErrors(true);
+                  focusFirstError(errors, 'bag');
+                }}
+              />
             )}
             <p className="b-assure">
               {showErrors && !ready ? 'Please fill in the highlighted details.' : 'Nothing to pay now. You pay the rider on delivery.'}

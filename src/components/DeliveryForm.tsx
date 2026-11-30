@@ -1,4 +1,5 @@
-import { ZONES, money } from '../config';
+import { money } from '../config';
+import { useLive } from '../lib/live';
 import { formatPhone, normalizePhone, type Delivery, type FieldError } from '../lib/order';
 import { Phone, Pin } from './Icons';
 
@@ -14,6 +15,7 @@ interface Props {
 
 /** Delivery area + location + rider contact: the same form for the Combo and the shop bag. */
 export function DeliveryForm({ value, onChange, errors, showErrors, idp = 'f', title = 'Where should we deliver?' }: Props) {
+  const { zones } = useLive();
   const err = (k: keyof FieldError) => (showErrors ? errors[k] : undefined);
   const id = (k: string) => `${idp}-${k}`;
 
@@ -22,7 +24,7 @@ export function DeliveryForm({ value, onChange, errors, showErrors, idp = 'f', t
       <fieldset className="zone-set" id={id('zone')} tabIndex={-1} aria-describedby={err('zone') ? id('e-zone') : undefined}>
         <legend className="b-q">{title}</legend>
         <div className="zone-list" role="radiogroup">
-          {ZONES.map((z) => (
+          {zones.map((z) => (
             <button
               type="button"
               role="radio"

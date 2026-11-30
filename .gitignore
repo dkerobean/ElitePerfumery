@@ -12,3 +12,6 @@ tsconfig.tsbuildinfo
 /*.jpeg
 /perfumes/
 /new perfumes/
+
+# Admin backend data (database, uploaded photos)
+/server/data/

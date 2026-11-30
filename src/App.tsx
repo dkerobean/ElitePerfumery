@@ -1,7 +1,10 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { OFFER, money } from './config';
 import { Announce, Nav } from './components/Chrome';
-import { useOnScreen, useOrderRef, useRevealOnScroll } from './lib/hooks';
+import { useOnScreen, useRevealOnScroll } from './lib/hooks';
+import { loadLive, useLive } from './lib/live';
+import { useOrderSync, usePaymentReturn } from './lib/useOrderSync';
+import { PaidBanner } from './components/CheckoutExtras';
 import {
   EMPTY_ORDER,
   QUICK_MESSAGE,
@@ -22,9 +25,11 @@ import { ArrowRight, WhatsAppIcon } from './components/Icons';
 
 export default function App() {
   const [order, setOrderState] = useState<Order>(EMPTY_ORDER);
-  const orderRef = useOrderRef();
   const setOrder = useCallback((fn: (o: Order) => Order) => setOrderState(fn), []);
   useRevealOnScroll();
+  useLive();
+  useEffect(loadLive, []);
+  const [paid, closePaid] = usePaymentReturn();
 
   const [ctaRef, ctaVisible] = useOnScreen<HTMLButtonElement>('0px');
   const [buildRef, buildVisible] = useOnScreen<HTMLDivElement>('-20% 0px -20% 0px');
@@ -37,6 +42,12 @@ export default function App() {
 
   const s = summarize(order);
   const ready = isComplete(order);
+  const sync = useOrderSync(
+    ready
+      ? { source: 'combo', items: [], zone: order.zone, area: order.area, phone: order.phone, name: order.name, marketingOptIn: !!order.marketingOptIn, promoCode: order.promo?.code ?? null }
+      : null
+  );
+  const orderRef = sync.ref;
   const showSticky = !ctaVisible && !buildVisible;
 
   return (
@@ -74,7 +85,7 @@ export default function App() {
         <TrustStrip />
         <Inside onBuild={goBuild} />
         <div ref={buildRef}>
-          <Builder order={order} setOrder={setOrder} orderRef={orderRef} />
+          <Builder order={order} setOrder={setOrder} orderRef={orderRef} sync={sync} />
         </div>
         <HowItWorks />
         <Delivery />
@@ -83,6 +94,7 @@ export default function App() {
         <FinalCta onBuild={goBuild} />
       </main>
       <Footer />
+      <PaidBanner result={paid} onClose={closePaid} />
 
       <div className={`sticky ${showSticky ? 'is-shown' : ''}`} aria-hidden={!showSticky}>
         <div className="sticky-inner">
@@ -102,6 +114,7 @@ export default function App() {
               tabIndex={showSticky ? 0 : -1}
               onClick={(e) => {
                 track('Lead', s.total);
+                sync.submit();
                 openWhatsApp(waLink(orderMessage(order, orderRef)), e);
               }}
             >

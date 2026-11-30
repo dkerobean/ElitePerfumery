@@ -770,19 +770,69 @@ html.is-locked body {
   display: grid;
   gap: 12px;
 }
-.promo-photo img {
+.promo-copy strong,
+.promo-copy p em {
+  color: #fff;
+  font-weight: 700;
+  font-style: normal;
+}
+.promo-flyer {
+  position: relative;
+  display: block;
+  justify-self: center;
   width: min(calc(100% - 44px), 340px);
+  margin: 14px 0 40px;
+  transition: transform 1s var(--ease);
+}
+.promo-photo img {
+  display: block;
+  width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 18px;
-  margin: 14px 0 22px;
+  margin: 0;
   filter: none;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
+.promo-photo:hover img {
+  transform: none;
+}
+.promo-photo:hover .promo-flyer {
+  transform: translateY(-6px) scale(1.02);
+}
+/* straddles the flyer's bottom edge, so it covers nothing in the photo */
+.flyer-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--champagne);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--wine-night);
+  color: var(--champagne);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+.flyer-tag .up {
+  transform: rotate(-90deg);
+  flex: none;
+}
+@media (max-width: 359px) {
+  .flyer-tag {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
 @media (min-width: 720px) {
-  .promo-photo img {
+  .promo-flyer {
     width: min(78%, 360px);
-    margin: 32px 0;
+    margin: 32px 0 44px;
   }
 }
 

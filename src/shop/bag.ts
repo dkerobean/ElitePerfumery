@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { BRAND, money } from '../config';
-import { deliveryLines, zoneOf, type Delivery } from '../lib/order';
-import { PRODUCTS, type Product } from './products';
+import { live } from '../lib/live';
+import { deliveryLines, zoneOf, type Delivery, type Promo } from '../lib/order';
+import type { Product } from './products';
 
 export type Bag = Record<string, number>; // productId -> qty
 
@@ -15,8 +16,8 @@ export function useBag() {
   useEffect(() => {
     try {
       const raw = JSON.parse(localStorage.getItem(KEY) || '{}') as Bag;
-      // drop anything no longer in the catalogue
-      const saved = Object.fromEntries(Object.entries(raw).filter(([id, q]) => q > 0 && PRODUCTS.some((p) => p.id === id)));
+      // items no longer in the catalogue are skipped when the bag is shown (bagLines)
+      const saved = Object.fromEntries(Object.entries(raw).filter(([, q]) => q > 0));
       if (Object.keys(saved).length) setBag(saved);
     } catch {
       /* private mode etc. */
@@ -53,13 +54,13 @@ export interface Line {
 export function bagLines(bag: Bag): Line[] {
   return Object.entries(bag)
     .map(([id, qty]) => {
-      const product = PRODUCTS.find((p) => p.id === id);
+      const product = live().products.find((p) => p.id === id && !p.href);
       return product ? { product, qty, total: product.price === null ? null : product.price * qty } : null;
     })
     .filter((l): l is Line => l !== null);
 }
 
-export function bagSummary(bag: Bag, d: Delivery) {
+export function bagSummary(bag: Bag, d: Delivery, promo: Promo | null = null) {
   const lines = bagLines(bag);
   const count = lines.reduce((n, l) => n + l.qty, 0);
   const pricedTotal = lines.reduce((n, l) => n + (l.total ?? 0), 0);
@@ -67,7 +68,8 @@ export function bagSummary(bag: Bag, d: Delivery) {
   const zone = zoneOf(d.zone);
   const fee = zone?.fee ?? null;
   const feeKnown = fee !== null;
-  return { lines, count, pricedTotal, hasUnpriced, zone, fee, feeKnown, total: pricedTotal + (fee ?? 0) };
+  const discount = promo?.discount ?? 0;
+  return { lines, count, pricedTotal, hasUnpriced, zone, fee, feeKnown, discount, total: pricedTotal - discount + (fee ?? 0) };
 }
 
 const label = (p: Product) => {
@@ -77,8 +79,8 @@ const label = (p: Product) => {
 };
 
 /** The structured WhatsApp order form for a shop order. */
-export function shopMessage(bag: Bag, d: Delivery, ref: string) {
-  const s = bagSummary(bag, d);
+export function shopMessage(bag: Bag, d: Delivery, ref: string, promo: Promo | null = null) {
+  const s = bagSummary(bag, d, promo);
   const lines = [
     `*NEW ORDER: ${BRAND.name.toUpperCase()} SHOP*`,
     `Ref: ${ref}`,
@@ -90,6 +92,7 @@ export function shopMessage(bag: Bag, d: Delivery, ref: string) {
     ``,
     `*PAYMENT (pay on delivery)*`,
     `• Items: ${money(s.pricedTotal)}${s.hasUnpriced ? ' + items to price' : ''}`,
+    ...(promo ? [`• Discount (${promo.code}): -${money(promo.discount)}`] : []),
     `• Delivery: ${s.feeKnown ? money(s.fee!) : 'To be confirmed'}`,
     s.feeKnown && !s.hasUnpriced ? `• *Total: ${money(s.total)}*` : `• *Total: ${money(s.total)} + ${[s.hasUnpriced && 'item prices', !s.feeKnown && 'delivery fee'].filter(Boolean).join(' + ')} to confirm*`,
     ``,
