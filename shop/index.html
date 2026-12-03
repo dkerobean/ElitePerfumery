@@ -18,6 +18,24 @@
     <meta property="og:description" content="Perfumes, body care and gift sets. Order on WhatsApp, pay on delivery." />
     <meta property="og:image" content="/img/og-flyer.jpg?v=2" />
 
+    <!-- Google Analytics (GA4, property "Elite"). Not loaded on localhost, so test visits don't count. -->
+    <script>
+      (function (id) {
+        var h = location.hostname;
+        if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          dataLayer.push(arguments);
+        };
+        gtag('js', new Date());
+        gtag('config', id);
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(s);
+      })('G-2D0P7JE4SV');
+    </script>
+
     <!-- META PIXEL: paste the same Pixel base code here as in /index.html -->
   </head>
   <body>

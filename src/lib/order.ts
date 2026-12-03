@@ -155,7 +155,9 @@ export function track(event: 'Lead' | 'InitiateCheckout' | 'ViewContent', value?
   };
   try {
     w.fbq?.('track', event, value ? { value, currency: 'GHS' } : undefined);
-    w.gtag?.('event', event === 'Lead' ? 'generate_lead' : event.toLowerCase(), value ? { value, currency: 'GHS' } : {});
+    // GA4's own event names, so they show up in its standard reports
+    const ga = { Lead: 'generate_lead', InitiateCheckout: 'begin_checkout', ViewContent: 'view_item' }[event];
+    w.gtag?.('event', ga, value ? { value, currency: 'GHS' } : {});
   } catch {
     /* analytics must never block the order */
   }
